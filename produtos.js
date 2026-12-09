@@ -2,6 +2,23 @@
 // Cada linha: [nome, [códigos de barras], código interno, unidades por bipe]
 // Zeros à esquerda não importam: o leitor pode mandar 12 ou 13 dígitos.
 const CATALOGO = [
+  // Embalagem genérica de leite: o mesmo código serve para vários sabores, e o site pergunta qual é.
+  // Para um sabor novo, copie uma linha e troque só o nome.
+  { grupo: "Genérico de Leite (por sabor)", cor: "#9c1c52", itens: [
+    ["Picolé Leite Uva", ["035399540707"], "78621"],
+    ["Picolé Leite Abacaxi Suíço", ["035399540707"], "78621"],
+    ["Picolé Leite 4 Leites", ["035399540707"], "78621"],
+    ["Picolé Leite Chocolate Branco", ["035399540707"], "78621"],
+    ["Picolé Leite Limão Galego", ["035399540707"], "78621"],
+    ["Picolé Leite Cupuaçu", ["035399540707"], "78621"],
+    ["Picolé Leite Genérico", ["035399540707"], "78621"],   // sem sabor definido
+  ]},
+  { grupo: "Outros genéricos", cor: "#495057", itens: [
+    ["Picolé Água Genérico", ["035399540691"], "55136"],   // na planilha: "Picolé Fruta Genérico"
+    ["Picolé Crocante Genérico", ["035399540714"], "79635"],
+    // A planilha não tem o código desta embalagem. Quando souber, coloque entre os colchetes.
+    ["Picolé ITU Genérico", [], ""],
+  ]},
   { grupo: "Picolé de Água", cor: "#0f8f87", itens: [
     ["Picolé Água Limão", ["035399540431"], "32904"],
     ["Picolé Água Abacaxi", ["035399540448"], "37523"],
@@ -9,7 +26,6 @@ const CATALOGO = [
     ["Picolé Água Uva", ["035399540462"], "60617"],
     ["Picolé Água Groselha", ["035399540479"], "70208"],
     ["Picolé Água Pinta-Língua", ["035399540486"], "44075"],
-    ["Picolé Água Genérico", ["035399540691"], "55136"],   // na planilha: "Picolé Fruta Genérico"
   ]},
   { grupo: "Picolé de Leite", cor: "#d6336c", itens: [
     ["Picolé Leite Banana com Chocolate", ["035399540493"], "31352"],
@@ -23,21 +39,11 @@ const CATALOGO = [
     ["Picolé Leite Morango Cremoso", ["035399540578"], "70540"],
     ["Picolé Leite Milho Verde", ["035399540585"], "50484"],
     ["Picolé Leite Mousse de Maracujá", ["035399540592"], "47350"],
-    // Embalagem genérica de leite: o mesmo código serve para vários sabores, e o site pergunta qual é.
-    // Para um sabor novo, copie uma linha e troque só o nome.
-    ["Picolé Leite Genérico", ["035399540707"], "78621"],
-    ["Picolé Leite Uva", ["035399540707"], "78621"],
-    ["Picolé Leite Abacaxi Suíço", ["035399540707"], "78621"],
-    ["Picolé Leite 4 Leites", ["035399540707"], "78621"],
-    ["Picolé Leite Chocolate Branco", ["035399540707"], "78621"],
-    ["Picolé Leite Limão Galego", ["035399540707"], "78621"],
-    ["Picolé Leite Cupuaçu", ["035399540707"], "78621"],
   ]},
   { grupo: "Picolé Crocante", cor: "#8a4b12", itens: [
     ["Picolé Crocante Brigadeiro", ["035399540608"], "61940"],
     ["Picolé Crocante Pistache", ["035399540615"], "87930"],
     ["Picolé Crocante Skimo", ["035399540622"], "49103"],
-    ["Picolé Crocante Genérico", ["035399540714"], "79635"],
   ]},
   { grupo: "Picolé ITU", cor: "#6741d9", itens: [
     ["Picolé ITU Menta com Chocolate", ["035399540639"], "12900"],
@@ -46,8 +52,6 @@ const CATALOGO = [
     ["Picolé ITU Chocolate Belga", ["035399540660"], "77781"],
     ["Picolé ITU Iogurte de Morango", ["035399540677"], "69257"],
     ["Picolé ITU Pamonha", ["035399540684"], "75575"],
-    // A planilha não tem o código desta embalagem. Quando souber, coloque entre os colchetes.
-    ["Picolé ITU Genérico", [], ""],
   ]},
   { grupo: "Pote 2L", cor: "#c2410c", itens: [
     // Os três primeiros têm na embalagem o mesmo código de um picolé genérico

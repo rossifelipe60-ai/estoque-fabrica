@@ -105,7 +105,8 @@ li b{white-space:nowrap}
   </div>
 </main>
 
-<script src="produtos.js"></script>
+<!-- Ao mudar o produtos.js, aumente o número para o navegador não usar a lista antiga -->
+<script src="produtos.js?v=5"></script>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString("pt-BR");
