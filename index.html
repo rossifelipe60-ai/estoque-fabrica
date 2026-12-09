@@ -218,13 +218,14 @@ function scan(bruto){
   const achados = PORCODIGO.get(c);
   if(!achados){ erro("Código não cadastrado: " + bruto.trim()); return; }
   if(achados.length === 1){ bipar(achados[0]); return; }
-  // mesmo código impresso em duas embalagens: quem está bipando escolhe
-  $("escolha").replaceChildren(el("span", null, "Esse código está em duas embalagens. Qual é?"), ...achados.map(p => {
+  // mesmo código em várias embalagens (ex.: genérica): quem está bipando escolhe o sabor
+  $("escolha").replaceChildren(el("span", null, "Qual é o sabor?"), ...achados.map(p => {
     const b = el("button", null, p.nome);
-    b.onclick = () => { $("escolha").hidden = true; bipar(p); $("codigo").focus(); };
+    b.onclick = () => { $("escolha").hidden = true; $("codigo").focus(); bipar(p); };
     return b;
   }));
-  $("escolha").hidden = false; beep(600);
+  $("escolha").hidden = false; $("escolha").scrollIntoView({block: "nearest"});
+  msg("Escolha o sabor nos botões abaixo."); beep(600);
 }
 
 function criarLinha(p){

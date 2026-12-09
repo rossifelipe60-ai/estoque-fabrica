@@ -23,7 +23,13 @@ const CATALOGO = [
     ["Picolé Leite Morango Cremoso", ["035399540578"], "70540"],
     ["Picolé Leite Milho Verde", ["035399540585"], "50484"],
     ["Picolé Leite Mousse de Maracujá", ["035399540592"], "47350"],
-    ["Picolé Leite Genérico", ["035399540707"], "78621"],
+    // Embalagem genérica de leite: o mesmo código serve para vários sabores, e o site pergunta qual é.
+    // Para um sabor novo, copie uma linha e troque só o nome.
+    ["Picolé Leite Uva", ["035399540707"], "78621"],
+    ["Picolé Leite Abacaxi Suíço", ["035399540707"], "78621"],
+    ["Picolé Leite 4 Leites", ["035399540707"], "78621"],
+    ["Picolé Leite Chocolate Branco", ["035399540707"], "78621"],
+    ["Picolé Leite Limão Galego", ["035399540707"], "78621"],
   ]},
   { grupo: "Picolé Crocante", cor: "#8a4b12", itens: [
     ["Picolé Crocante Brigadeiro", ["035399540608"], "61940"],
