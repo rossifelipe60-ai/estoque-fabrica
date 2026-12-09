@@ -119,8 +119,11 @@ function msg(t, c){ $("msg").textContent = t; $("msg").className = c || ""; }
 
 const PRODUTOS = [];
 const PORCODIGO = new Map();
+// Produto que mudou de nome continua com o mesmo estoque
+const ID_ANTIGO = {"picole-agua-generico": "picole-fruta-generico"};
 CATALOGO.forEach(g => g.itens.forEach(([nome, codigos, interno, porBipe]) => {
-  const p = {id: semAcento(nome).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), nome, codigos, interno, porBipe: porBipe || 1, grupo: g.grupo, cor: g.cor};
+  const slug = semAcento(nome).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const p = {id: ID_ANTIGO[slug] || slug, nome,codigos, interno, porBipe: porBipe || 1, grupo: g.grupo, cor: g.cor};
   PRODUTOS.push(p);
   [...codigos, interno].forEach(c => { const k = limpo(c); PORCODIGO.set(k, [...(PORCODIGO.get(k) || []), p]); });
 }));
@@ -231,7 +234,7 @@ function scan(bruto){
 function criarLinha(p){
   const r = el("div", "row"), nome = el("div", "nome", p.nome);
   nome.style.background = p.cor;
-  nome.append(el("small", null, p.codigos[0] + (p.porBipe > 1 ? ` · 1 bipe = ${p.porBipe} un.` : "")));
+  nome.append(el("small", null, (p.codigos[0] || "sem código de barras") +(p.porBipe > 1 ? ` · 1 bipe = ${p.porBipe} un.` : "")));
   const saldo = el("div", "saldo"), num = el("span");
   saldo.append(num, el("small", null, "em estoque"));
   const f = el("form", "lanca"), inp = el("input"), b = el("button");
