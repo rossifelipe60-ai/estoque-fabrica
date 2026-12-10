@@ -11,6 +11,7 @@ const CATALOGO = [
     ["Picolé Leite Chocolate Branco", ["035399540707"], "78621"],
     ["Picolé Leite Limão Galego", ["035399540707"], "78621"],
     ["Picolé Leite Cupuaçu", ["035399540707"], "78621"],
+    ["Picolé Leite Cappuccino", ["035399540707"], "78621"],
     ["Picolé Leite Genérico", ["035399540707"], "78621"],   // sem sabor definido
   ]},
   { grupo: "Outros genéricos", cor: "#495057", itens: [
