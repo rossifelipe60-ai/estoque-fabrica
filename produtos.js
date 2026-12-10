@@ -16,8 +16,8 @@ const CATALOGO = [
   { grupo: "Outros genéricos", cor: "#495057", itens: [
     ["Picolé Água Genérico", ["035399540691"], "55136"],   // na planilha: "Picolé Fruta Genérico"
     ["Picolé Crocante Genérico", ["035399540714"], "79635"],
-    // A planilha não tem o código desta embalagem. Quando souber, coloque entre os colchetes.
-    ["Picolé ITU Genérico", [], ""],
+    // Código lido da arte NUVI-itu-generico-160x190.pdf. É o mesmo do Pote 2L Bombom de Coco.
+    ["Picolé ITU Genérico", ["035399540721"], ""],
   ]},
   { grupo: "Picolé de Água", cor: "#0f8f87", itens: [
     ["Picolé Água Limão", ["035399540431"], "32904"],
